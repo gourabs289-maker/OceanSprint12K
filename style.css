@@ -1,0 +1,229 @@
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #000;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+canvas {
+  display: block;
+  filter: saturate(1.8) brightness(1.1) contrast(1.1);
+}
+
+#game-ui {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#start-screen {
+  pointer-events: auto;
+  text-align: center;
+  color: white;
+  background: rgba(0, 10, 20, 0.9);
+  padding: 40px;
+  border-radius: 30px;
+  border: 5px solid #00ff88;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 50px rgba(0, 255, 136, 0.3);
+  width: 85%;
+  max-width: 430px;
+}
+
+#start-btn,
+.restart-style {
+  padding: 18px 40px;
+  font-size: 22px;
+  cursor: pointer;
+  background: linear-gradient(45deg, #00ff88, #00bd68);
+  border: none;
+  color: #002244;
+  font-weight: 900;
+  letter-spacing: 1px;
+  border-radius: 15px;
+  box-shadow: 0 6px 0 #008148;
+  margin-top: 20px;
+  transition: transform 0.1s;
+}
+
+#start-btn:active,
+.restart-style:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #008148;
+}
+
+#hud {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 900;
+  z-index: 100;
+  text-shadow: 3px 3px 0 #000, 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+#score {
+  margin-top: 6px;
+  color: #ffe36d;
+  font-size: 22px;
+  text-shadow: 3px 3px 0 #000, 0 0 10px rgba(255, 227, 109, 0.35);
+}
+
+#controls {
+  position: absolute;
+  bottom: 35px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: auto;
+  z-index: 20;
+}
+
+.row {
+  display: flex;
+}
+
+.ctrl {
+  width: 80px;
+  height: 80px;
+  margin: 6px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  color: white;
+  font-size: 32px;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  touch-action: none;
+}
+
+.fire-btn {
+  border-radius: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  background: linear-gradient(180deg, #ff5a5a, #b30000);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  box-shadow: 0 0 18px rgba(255, 40, 40, 0.55);
+  touch-action: none;
+}
+
+.desktop-fire {
+  width: 138px;
+  height: 74px;
+}
+
+#mobile-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 88px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  pointer-events: auto;
+  z-index: 30;
+}
+
+#mobile-main-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+#mobile-side-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-left: 190px;
+}
+
+.mobile-ctrl {
+  width: 96px;
+  height: 96px;
+  border-radius: 26px;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  color: #fff;
+  font-size: 38px;
+  font-weight: 900;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  box-shadow:
+    0 12px 22px rgba(0, 0, 0, 0.3),
+    inset 0 2px 6px rgba(255, 255, 255, 0.24),
+    inset 0 -9px 12px rgba(0, 0, 0, 0.34);
+  touch-action: none;
+}
+
+.forward-btn {
+  background: linear-gradient(180deg, #5f5f5f 0%, #1e1e1e 55%, #000000 100%);
+}
+
+.backward-btn {
+  background: linear-gradient(180deg, #70c5ff 0%, #1578dd 55%, #003f94 100%);
+}
+
+.left-btn {
+  background: linear-gradient(180deg, #ffb9e7 0%, #ff5fb9 52%, #a40066 100%);
+}
+
+.right-btn {
+  background: linear-gradient(180deg, #c58a54 0%, #8a4d1c 55%, #4f2508 100%);
+}
+
+.mobile-fire {
+  width: 160px;
+  height: 96px;
+  font-size: 28px;
+}
+
+.fire-btn:active,
+.mobile-ctrl:active,
+.ctrl:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 900px) {
+  #controls {
+    display: none !important;
+  }
+
+  #mobile-controls {
+    bottom: 94px;
+    gap: 22px;
+  }
+
+  #mobile-main-row {
+    gap: 24px;
+  }
+
+  #mobile-side-row {
+    gap: 24px;
+    margin-left: 182px;
+  }
+
+  .mobile-ctrl {
+    width: 92px;
+    height: 92px;
+    font-size: 35px;
+    border-radius: 24px;
+  }
+
+  .mobile-fire {
+    width: 152px;
+    height: 92px;
+    font-size: 26px;
+  }
+}
